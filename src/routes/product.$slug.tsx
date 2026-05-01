@@ -82,7 +82,7 @@ function ProductPage() {
           {/* Gallery */}
           <div className="grid grid-cols-[80px_1fr] gap-3">
             <div className="flex flex-col gap-3">
-              {gallery.map((img, i) => (
+              {gallery.map((img: string, i: number) => (
                 <button
                   key={i}
                   onClick={() => setImgIdx(i)}
@@ -136,7 +136,7 @@ function ProductPage() {
                 <p className="text-sm font-medium">Color: <span className="text-muted-foreground">{variant.color}</span></p>
               </div>
               <div className="flex gap-2.5">
-                {product.colorVariants.map((v, i) => (
+                {product.colorVariants.map((v, i: number) => (
                   <button
                     key={v.color}
                     onClick={() => { setVariantIdx(i); setImgIdx(0); }}
@@ -159,7 +159,7 @@ function ProductPage() {
                 <button className="text-xs underline text-muted-foreground hover:text-foreground">Size guide</button>
               </div>
               <div className="flex flex-wrap gap-2">
-                {product.sizes.map((s) => (
+                {product.sizes.map((s: string) => (
                   <button
                     key={s}
                     onClick={() => setSize(s)}
