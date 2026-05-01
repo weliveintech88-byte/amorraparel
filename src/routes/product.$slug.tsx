@@ -11,11 +11,11 @@ import {
 } from "@/components/ui/accordion";
 import { Heart, Minus, Plus, Star, Truck, Shield, RefreshCcw } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
-import { products, formatPrice } from "@/data/products";
+import { products, formatPrice, type Product } from "@/data/products";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/product/$slug")({
-  loader: ({ params }) => {
+  loader: ({ params }): { product: Product } => {
     const product = products.find((p) => p.slug === params.slug);
     if (!product) throw notFound();
     return { product };
