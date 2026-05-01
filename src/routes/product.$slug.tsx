@@ -136,7 +136,7 @@ function ProductPage() {
                 <p className="text-sm font-medium">Color: <span className="text-muted-foreground">{variant.color}</span></p>
               </div>
               <div className="flex gap-2.5">
-                {product.colorVariants.map((v, i: number) => (
+                {product.colorVariants.map((v: Product["colorVariants"][number], i: number) => (
                   <button
                     key={v.color}
                     onClick={() => { setVariantIdx(i); setImgIdx(0); }}
