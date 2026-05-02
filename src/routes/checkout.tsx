@@ -37,14 +37,14 @@ function CheckoutPage() {
         line1: fd.get("addr"), city: fd.get("city"),
         postal_code: fd.get("postal"), country: fd.get("country"),
       };
-      const { data: order, error } = await supabase.from("orders").insert({
+      const { data: order, error } = await supabase.from("orders").insert([{
         user_id: user.id,
-        status: "paid",
+        status: "paid" as const,
         subtotal, shipping, total,
         customer_name: `${fd.get("first")} ${fd.get("last")}`.trim(),
         customer_email: String(fd.get("email") ?? user.email ?? ""),
-        shipping_address: address,
-      }).select().single();
+        shipping_address: address as never,
+      }]).select().single();
 
       if (error || !order) {
         setSubmitting(false);
