@@ -9,11 +9,12 @@ export const Route = createFileRoute("/admin/orders")({
   component: AdminOrders,
 });
 
+type OrderStatus = "pending" | "paid" | "shipped" | "delivered" | "cancelled";
 type Order = {
-  id: string; status: string; total: number; customer_name: string; customer_email: string; created_at: string;
+  id: string; status: OrderStatus; total: number; customer_name: string; customer_email: string; created_at: string;
 };
 
-const statuses = ["pending", "paid", "shipped", "delivered", "cancelled"];
+const statuses: OrderStatus[] = ["pending", "paid", "shipped", "delivered", "cancelled"];
 
 function AdminOrders() {
   const [rows, setRows] = useState<Order[]>([]);
