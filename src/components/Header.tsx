@@ -70,7 +70,7 @@ export function Header() {
 
           {/* Logo */}
           <Link to="/" className="flex items-center justify-center md:flex-1 md:justify-center">
-            <Logo className="h-14 w-auto" />
+            <Logo className="h-20 md:h-24 w-auto" />
           </Link>
 
           {/* Right icons */}
