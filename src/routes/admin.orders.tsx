@@ -55,7 +55,7 @@ function AdminOrders() {
                 <td className="p-3">{new Date(o.created_at).toLocaleDateString()}</td>
                 <td className="p-3">{formatPrice(Number(o.total))}</td>
                 <td className="p-3">
-                  <Select value={o.status} onValueChange={(v) => update(o.id, v)}>
+                  <Select value={o.status} onValueChange={(v) => update(o.id, v as OrderStatus)}>
                     <SelectTrigger className="w-32"><SelectValue /></SelectTrigger>
                     <SelectContent>{statuses.map((s) => <SelectItem key={s} value={s} className="capitalize">{s}</SelectItem>)}</SelectContent>
                   </Select>
