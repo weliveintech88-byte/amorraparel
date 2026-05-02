@@ -58,7 +58,7 @@ function ShopPage() {
       default: list = [...list].sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured));
     }
     return list;
-  }, [q, sort, category, search.new, search.featured]);
+  }, [q, sort, category, search.new, search.featured, products]);
 
   const headerLabel = search.new
     ? "New Arrivals"
