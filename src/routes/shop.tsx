@@ -38,6 +38,7 @@ export const Route = createFileRoute("/shop")({
 
 function ShopPage() {
   const search = Route.useSearch();
+  const { products } = useProducts();
   const [q, setQ] = useState("");
   const [sort, setSort] = useState("featured");
   const [category, setCategory] = useState<string>(search.category ?? "all");
