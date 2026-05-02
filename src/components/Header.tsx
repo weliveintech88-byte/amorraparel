@@ -78,6 +78,9 @@ export function Header() {
             <Button variant="ghost" size="icon" aria-label="Search">
               <Search className="h-5 w-5" />
             </Button>
+            <Button variant="ghost" size="icon" asChild aria-label="Account">
+              <Link to="/account"><User className="h-5 w-5" /></Link>
+            </Button>
             <Button variant="ghost" size="icon" className="relative" onClick={toggleCart} aria-label="Cart">
               <ShoppingBag className="h-5 w-5" />
               {itemCount > 0 && (
