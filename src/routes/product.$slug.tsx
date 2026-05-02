@@ -50,9 +50,6 @@ function ProductPage() {
   }
   const variant = product.colorVariants[variantIdx];
   const gallery = variant.images.length > 1 ? variant.images : product.images;
-  const [imgIdx, setImgIdx] = useState(0);
-  const [size, setSize] = useState<string>("");
-  const [qty, setQty] = useState(1);
 
   const handleAdd = () => {
     if (!size) { toast.error("Please choose a size."); return; }
