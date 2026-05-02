@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -11,46 +11,45 @@ import {
 } from "@/components/ui/accordion";
 import { Heart, Minus, Plus, Star, Truck, Shield, RefreshCcw } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
-import { products, formatPrice, type Product } from "@/data/products";
+import { formatPrice } from "@/data/products";
+import { useProductBySlug } from "@/hooks/useProducts";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/product/$slug")({
-  loader: ({ params }): { product: Product } => {
-    const product = products.find((p) => p.slug === params.slug);
-    if (!product) throw notFound();
-    return { product };
-  },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.product.name} — Amor Apparel` },
-          { name: "description", content: loaderData.product.description },
-          { property: "og:title", content: `${loaderData.product.name} — Amor Apparel` },
-          { property: "og:description", content: loaderData.product.description },
-          { property: "og:image", content: loaderData.product.images[0] },
-        ]
-      : [],
+  head: ({ params }) => ({
+    meta: [
+      { title: `${params.slug} — Amor Apparel` },
+    ],
   }),
-  notFoundComponent: () => (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 text-center">
-      <h1 className="font-display text-5xl">Product not found</h1>
-      <Link to="/shop" className="mt-6 underline">Back to shop</Link>
-    </div>
-  ),
   component: ProductPage,
 });
 
 function ProductPage() {
-  const { product } = Route.useLoaderData();
+  const { slug } = Route.useParams();
+  const { product, loading } = useProductBySlug(slug);
   const addItem = useCartStore((s) => s.addItem);
   const setCartOpen = useCartStore((s) => s.setCartOpen);
 
   const [variantIdx, setVariantIdx] = useState(0);
-  const variant = product.colorVariants[variantIdx];
-  const gallery = variant.images.length > 1 ? variant.images : product.images;
   const [imgIdx, setImgIdx] = useState(0);
   const [size, setSize] = useState<string>("");
   const [qty, setQty] = useState(1);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-muted-foreground">Loading…</div>
+    );
+  }
+  if (!product) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+        <h1 className="font-display text-5xl">Product not found</h1>
+        <Link to="/shop" className="mt-6 underline">Back to shop</Link>
+      </div>
+    );
+  }
+  const variant = product.colorVariants[variantIdx];
+  const gallery = variant.images.length > 1 ? variant.images : product.images;
 
   const handleAdd = () => {
     if (!size) { toast.error("Please choose a size."); return; }
@@ -136,7 +135,7 @@ function ProductPage() {
                 <p className="text-sm font-medium">Color: <span className="text-muted-foreground">{variant.color}</span></p>
               </div>
               <div className="flex gap-2.5">
-                {product.colorVariants.map((v: Product["colorVariants"][number], i: number) => (
+                {product.colorVariants.map((v, i: number) => (
                   <button
                     key={v.color}
                     onClick={() => { setVariantIdx(i); setImgIdx(0); }}

@@ -8,6 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Lock, ShoppingBag } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
 import { formatPrice } from "@/data/products";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/checkout")({
@@ -18,21 +20,56 @@ export const Route = createFileRoute("/checkout")({
 function CheckoutPage() {
   const navigate = useNavigate();
   const { items, getTotal, clearCart } = useCartStore();
+  const { user } = useAuth();
   const subtotal = getTotal();
   const shipping = subtotal > 1000 || subtotal === 0 ? 0 : 80;
   const total = subtotal + shipping;
   const [submitting, setSubmitting] = useState(false);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (items.length === 0) { toast.error("Your cart is empty."); return; }
+    const fd = new FormData(e.currentTarget as HTMLFormElement);
     setSubmitting(true);
-    setTimeout(() => {
-      toast.success("Order placed! (demo)");
-      clearCart();
-      setSubmitting(false);
-      navigate({ to: "/" });
-    }, 1200);
+
+    if (user) {
+      const address = {
+        line1: fd.get("addr"), city: fd.get("city"),
+        postal_code: fd.get("postal"), country: fd.get("country"),
+      };
+      const { data: order, error } = await supabase.from("orders").insert([{
+        user_id: user.id,
+        status: "paid" as const,
+        subtotal, shipping, total,
+        customer_name: `${fd.get("first")} ${fd.get("last")}`.trim(),
+        customer_email: String(fd.get("email") ?? user.email ?? ""),
+        shipping_address: address as never,
+      }]).select().single();
+
+      if (error || !order) {
+        setSubmitting(false);
+        return toast.error(error?.message ?? "Could not place order");
+      }
+
+      const itemsPayload = items.map((it) => ({
+        order_id: order.id,
+        product_id: /^[0-9a-f-]{36}$/i.test(it.productId) ? it.productId : null,
+        product_name: it.name,
+        variant_label: [it.color, it.size].filter(Boolean).join(" / ") || null,
+        unit_price: it.price,
+        quantity: it.quantity,
+        image_url: it.image,
+      }));
+      await supabase.from("order_items").insert(itemsPayload);
+    } else {
+      // Demo mode for guests
+      await new Promise((r) => setTimeout(r, 800));
+    }
+
+    toast.success("Order placed!");
+    clearCart();
+    setSubmitting(false);
+    navigate({ to: user ? "/account" : "/" });
   };
 
   if (items.length === 0) {

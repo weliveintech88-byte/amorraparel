@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Search, ShoppingBag, Menu, X } from "lucide-react";
+import { Search, ShoppingBag, Menu, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from "@/components/ui/sheet";
 import { useCartStore } from "@/store/cartStore";
@@ -78,6 +78,9 @@ export function Header() {
             <Button variant="ghost" size="icon" aria-label="Search">
               <Search className="h-5 w-5" />
             </Button>
+            <Button variant="ghost" size="icon" asChild aria-label="Account">
+              <Link to="/account"><User className="h-5 w-5" /></Link>
+            </Button>
             <Button variant="ghost" size="icon" className="relative" onClick={toggleCart} aria-label="Cart">
               <ShoppingBag className="h-5 w-5" />
               {itemCount > 0 && (
@@ -94,4 +97,4 @@ export function Header() {
   );
 }
 
-export { X };
+

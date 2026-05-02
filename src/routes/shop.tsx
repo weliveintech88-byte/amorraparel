@@ -13,7 +13,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Search, X } from "lucide-react";
-import { products, categories } from "@/data/products";
+import { categories } from "@/data/products";
+import { useProducts } from "@/hooks/useProducts";
 import { z } from "zod";
 
 const shopSearchSchema = z.object({
@@ -37,6 +38,7 @@ export const Route = createFileRoute("/shop")({
 
 function ShopPage() {
   const search = Route.useSearch();
+  const { products } = useProducts();
   const [q, setQ] = useState("");
   const [sort, setSort] = useState("featured");
   const [category, setCategory] = useState<string>(search.category ?? "all");
@@ -56,7 +58,7 @@ function ShopPage() {
       default: list = [...list].sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured));
     }
     return list;
-  }, [q, sort, category, search.new, search.featured]);
+  }, [q, sort, category, search.new, search.featured, products]);
 
   const headerLabel = search.new
     ? "New Arrivals"
