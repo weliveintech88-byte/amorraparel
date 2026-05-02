@@ -25,8 +25,8 @@ function AdminOrders() {
   };
   useEffect(() => { load(); }, []);
 
-  const update = async (id: string, status: string) => {
-    const { error } = await supabase.from("orders").update({ status: status as Order["status"] }).eq("id", id);
+  const update = async (id: string, status: OrderStatus) => {
+    const { error } = await supabase.from("orders").update({ status }).eq("id", id);
     if (error) toast.error(error.message);
     else { toast.success("Updated"); load(); }
   };
