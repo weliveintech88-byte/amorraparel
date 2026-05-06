@@ -23,7 +23,7 @@ function toProduct(row: any): Product {
     images: finalImages,
     sizes: ["XS", "S", "M", "L", "XL"],
     colorVariants: [
-      { color: "Default", hex: "#888888", images: finalImages },
+      { color: "Default", hex: "#888888", images: finalImages, stock: Number(row.stock ?? 0) },
     ],
     isNew: !!row.is_new,
     isFeatured: !!row.featured,
