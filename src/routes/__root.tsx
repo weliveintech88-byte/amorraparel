@@ -2,6 +2,7 @@ import { Outlet, createRootRoute, HeadContent, Scripts } from "@tanstack/react-r
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/hooks/useAuth";
+import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -53,6 +54,7 @@ function RootComponent() {
   return (
     <AuthProvider>
       <Outlet />
+      <WhatsAppWidget />
       <Toaster position="bottom-right" />
     </AuthProvider>
   );
