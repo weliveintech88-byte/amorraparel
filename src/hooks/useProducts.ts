@@ -44,7 +44,7 @@ export function useProducts() {
         .eq("active", true)
         .order("created_at", { ascending: false });
       if (!alive) return;
-      if (error || !data || data.length === 0) {
+      if (error || !data) {
         setProducts(staticProducts);
       } else {
         setProducts(data.map((r) => toProduct(r, staticColors)));
