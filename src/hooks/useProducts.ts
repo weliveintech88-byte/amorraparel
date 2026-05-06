@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { products as staticProducts, type Product, type ColorVariant } from "@/data/products";
+import { products as staticProducts, type Product } from "@/data/products";
 import setCocoa from "@/assets/products/set-cocoa.png";
 
 const fallbackImg = setCocoa;
 
-// Normalize a DB row to the existing Product shape so all current UI keeps working.
-function toProduct(row: any, colorVariants: ColorVariant[]): Product {
-  const images: string[] = (row.images ?? []).map((src: string) =>
-    src.startsWith("/src/") ? src : src
+function toProduct(row: any): Product {
+  // Drop legacy bundler paths like "/src/assets/..." that won't resolve at runtime.
+  const images: string[] = (row.images ?? []).filter(
+    (src: string) => typeof src === "string" && !src.startsWith("/src/")
   );
+  const finalImages = images.length ? images : [fallbackImg];
   return {
     id: row.id,
     name: row.name,
@@ -19,17 +20,15 @@ function toProduct(row: any, colorVariants: ColorVariant[]): Product {
     price: Number(row.price),
     originalPrice: row.compare_at_price ? Number(row.compare_at_price) : undefined,
     categoryId: row.category_id ?? "",
-    images: images.length ? images : [fallbackImg],
+    images: finalImages,
     sizes: ["XS", "S", "M", "L", "XL"],
-    colorVariants,
+    colorVariants: [
+      { color: "Default", hex: "#888888", images: finalImages, stock: Number(row.stock ?? 0) },
+    ],
     isNew: !!row.is_new,
     isFeatured: !!row.featured,
   };
 }
-
-// Reuse the rich color variants from the static catalog so the product
-// detail UI stays visually identical until the admin defines real variants.
-const staticColors = staticProducts[0]?.colorVariants ?? [];
 
 export function useProducts() {
   const [products, setProducts] = useState<Product[]>(staticProducts);
@@ -44,11 +43,8 @@ export function useProducts() {
         .eq("active", true)
         .order("created_at", { ascending: false });
       if (!alive) return;
-      if (error || !data) {
-        setProducts(staticProducts);
-      } else {
-        setProducts(data.map((r) => toProduct(r, staticColors)));
-      }
+      if (error || !data) setProducts(staticProducts);
+      else setProducts(data.map(toProduct));
       setLoading(false);
     })();
     return () => { alive = false; };
@@ -71,7 +67,7 @@ export function useProductBySlug(slug: string) {
         .eq("active", true)
         .maybeSingle();
       if (!alive) return;
-      if (data) setProduct(toProduct(data, staticColors));
+      if (data) setProduct(toProduct(data));
       else setProduct(staticProducts.find((p) => p.slug === slug) ?? null);
       setLoading(false);
     })();
