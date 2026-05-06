@@ -4,7 +4,8 @@ import { Footer } from "@/components/Footer";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles, Truck, RefreshCcw, Heart } from "lucide-react";
-import { products, categories, heroImage, lifestyleImages } from "@/data/products";
+import { categories, heroImage, lifestyleImages } from "@/data/products";
+import { useProducts } from "@/hooks/useProducts";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
+  const { products } = useProducts();
   const featured = products.filter((p) => p.isFeatured);
   const newArrivals = products.filter((p) => p.isNew).slice(0, 4);
 
