@@ -25,7 +25,7 @@ export function Header() {
     <>
       <AnnouncementBar />
       <header className="sticky top-0 z-40 bg-background/85 backdrop-blur-md border-b border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-40 md:h-44">
           {/* Mobile menu */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
@@ -70,7 +70,7 @@ export function Header() {
 
           {/* Logo */}
           <Link to="/" className="flex items-center justify-center md:flex-1 md:justify-center">
-            <Logo className="h-20 md:h-24 w-auto" />
+            <Logo className="h-32 md:h-40 w-auto" />
           </Link>
 
           {/* Right icons */}
