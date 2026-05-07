@@ -18,8 +18,8 @@ export const Route = createRootRoute({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Amor Apparel — Where Fitness Meets Confidence" },
       { name: "twitter:description", content: "Premium women's activewear made to move with you. Matching sets, leggings, sports bras and more — designed in South Africa." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/31a6bf15-8e7d-494a-996a-9d48c9825e29" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/31a6bf15-8e7d-494a-996a-9d48c9825e29" },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/40f17187-27b0-4f9c-9d2a-5e12eda56316" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/40f17187-27b0-4f9c-9d2a-5e12eda56316" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
