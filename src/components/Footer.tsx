@@ -53,6 +53,17 @@ export function Footer() {
       <div className="border-t border-background/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row justify-between items-center gap-2 text-xs text-background/50">
           <p>© {new Date().getFullYear()} Amor Apparel. Made with love in South Africa.</p>
+          <p>
+            Created by{" "}
+            <a
+              href="https://www.welit.co.za"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-background underline-offset-4 hover:underline"
+            >
+              WeLIT
+            </a>
+          </p>
           <p>#AmorOnTheMove</p>
         </div>
       </div>
